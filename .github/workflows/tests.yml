@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.0 -Force -Scope CurrentUser
+          Invoke-Pester ./tests -Output Detailed -CI
+      - name: Dry run the sample requests
+        shell: pwsh
+        run: |
+          ./src/Invoke-Offboarding.ps1 -RequestPath ./samples/offboard-valid.json
+          ./src/Invoke-Offboarding.ps1 -RequestPath ./samples/offboard-invalid.json; if ($LASTEXITCODE -ne 1) { exit 1 } else { exit 0 }

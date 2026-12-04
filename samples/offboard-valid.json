@@ -1,0 +1,9 @@
+{
+  "userPrincipalName": "jordan.alvarez@contoso-health.example",
+  "exitType": "Voluntary",
+  "lastDay": "2030-01-31",
+  "managerUpn": "priya.shah@contoso-health.example",
+  "grantManagerMailboxAccess": true,
+  "litigationHold": false,
+  "requestedBy": "hr.team@contoso-health.example"
+}

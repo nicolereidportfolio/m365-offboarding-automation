@@ -1,0 +1,6 @@
+{
+  "domain": "contoso-health.example",
+  "retentionGroups": ["SG-Legal-Hold", "SG-Records-Retention"],
+  "protectedAccounts": ["breakglass01@contoso-health.example", "svc-scanner@contoso-health.example"],
+  "autoReplyTemplate": "Thank you for your message. I am no longer with Contoso Health. Please contact {manager} for assistance."
+}
